@@ -52,8 +52,8 @@ function trimStr(v: unknown): string {
 
 /**
  * F95Zone : vignette obligatoire.
- * LewdCorner : obligatoire seulement si le scrape a fourni une image (formulaire add).
- * LC sans auto-check (toujours le cas en base) : jamais obligatoire.
+ * LewdCorner : obligatoire seulement si le scrape a fourni une image (formulaire add) et que
+ * l’auto-check jeu est actif ; sinon jamais obligatoire.
  * Autre : jamais obligatoire.
  */
 export function gameImageRequiredForWebsite(
@@ -63,7 +63,6 @@ export function gameImageRequiredForWebsite(
 	const w = trimStr(website);
 	if (w === 'f95z') return true;
 	if (w === 'lc') {
-		// LC : l’auto-check jeu n’existe pas — l’image n’est jamais obligatoire en édition.
 		if (!gameAutoCheckEnabledForWebsite(w)) return false;
 		if (opts?.gameAutoCheck === false) return false;
 		return Boolean(opts?.lcScrapeProvidedImage);

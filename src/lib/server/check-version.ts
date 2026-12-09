@@ -19,8 +19,15 @@ import { coerceGameEngineType } from '#lib/server/game-engine-type';
 import { recordTranslationChangeInUpdateHistory } from '#lib/server/game-updates';
 import { syncDbToSpreadsheetBulk } from '#lib/server/google-sheets-sync';
 import type { ScrapedThreadGame } from '#lib/server/scrape';
-import { scrapedFromF95Thread } from '#lib/server/scrape/f95';
-import { checkF95ScraperThreads, F95_SCRAPER_CHECK_BATCH } from '#lib/server/scrape/f95-scraper';
+import { scrapedFromF95Thread, scrapedFromLcThread } from '#lib/server/scrape/f95';
+import {
+	checkF95ScraperThreads,
+	F95_SCRAPER_CHECK_BATCH,
+	scraperOriginForWebsite,
+	scraperResultOrigin,
+	type ScraperFailureKind,
+	type ScraperOrigin
+} from '#lib/server/scrape/f95-scraper';
 import { syncAcTranslationsToCheckerVersion } from '#lib/server/translation-ac-status';
 import {
 	shouldNotifyTranslatorOnAutoCheckVersionBump,
@@ -39,6 +46,7 @@ export type AutoCheckIssue = {
 	stage:
 		| 'checker_fetch'
 		| 'checker_payload'
+		| 'checker_config'
 		| 'scrape'
 		| 'dm_translator'
 		| 'webhook_translators'
@@ -52,64 +60,129 @@ export type AutoCheckIssue = {
 	detail?: string;
 };
 
-type F95ThreadCheck = {
-	/** Version F95 actuelle ; pour un thread inchangé, celle déjà enregistrée sur la fiche. */
+type ThreadCheck = {
+	/** Version actuelle du thread ; pour un thread inchangé, celle déjà enregistrée sur la fiche. */
 	version: string | null;
 	lastChange: number;
-	/** Données du thread, seulement quand il a changé depuis `f95LastChange`. */
+	/** Données du thread, seulement quand il a changé depuis `lastChange`. */
 	scraped: ScrapedThreadGame | null;
+};
+
+/** Clé d’un thread : un jeu F95 et un jeu LC peuvent avoir le même numéro de thread. */
+type ThreadKey = `${ScraperOrigin}:${number}`;
+const threadKey = (origin: ScraperOrigin, threadId: number): ThreadKey => `${origin}:${threadId}`;
+
+const ORIGIN_LABEL: Record<ScraperOrigin, string> = { F95zone: 'F95', LewdCorner: 'LewdCorner' };
+
+/** Échecs qui touchent tout un site : une seule issue par passage, pas une par jeu. */
+const CONFIG_FAILURE_MESSAGE: Partial<Record<ScraperFailureKind, (count: number) => string>> = {
+	unauthorized: (n) =>
+		`LewdCorner refuse la clé du scraper (LC_API_KEY, à corriger côté scraper) : ${n} jeu(x) LC non vérifié(s)`,
+	unsupported_origin: (n) =>
+		`Le scraper n’a pas de LC_API_KEY (à configurer côté scraper) : ${n} jeu(x) LC non vérifié(s)`
 };
 
 /**
  * Remplace `checker.php` (bloqué par Cloudflare) : passe par le scraper, qui ne renvoie les
- * données que des threads modifiés depuis leur `f95LastChange`.
+ * données que des threads modifiés depuis leur `lastChange`. F95Zone et LewdCorner sont mélangés
+ * dans les mêmes lots ; les résultats sont indexés par {@link threadKey}.
  */
-async function fetchF95Checks(
-	games: { threadId: number; gameVersion: string | null; f95LastChange: number | null }[],
+async function fetchThreadChecks(
+	games: {
+		threadId: number;
+		origin: ScraperOrigin;
+		gameVersion: string | null;
+		lastChange: number | null;
+	}[],
 	issues: AutoCheckIssue[],
 	logSource: AppLogSource | string
-): Promise<Map<number, F95ThreadCheck>> {
-	const checks = new Map<number, F95ThreadCheck>();
-	const gameByThreadId = new Map(games.map((g) => [g.threadId, g]));
+): Promise<Map<ThreadKey, ThreadCheck>> {
+	const checks = new Map<ThreadKey, ThreadCheck>();
+	const gameByKey = new Map(games.map((g) => [threadKey(g.origin, g.threadId), g]));
+	const configFailures = new Map<ScraperFailureKind, { count: number; detail: string }>();
+	let rateLimited = 0;
+	let missing = 0;
 
 	for (let i = 0; i < games.length; i += F95_SCRAPER_CHECK_BATCH) {
 		const batch = games.slice(i, i + F95_SCRAPER_CHECK_BATCH);
 		try {
 			const results = await checkF95ScraperThreads(
-				batch.map((g) => ({ id: g.threadId, lastChange: g.f95LastChange }))
+				batch.map((g) => ({ id: g.threadId, origin: g.origin, lastChange: g.lastChange }))
 			);
+			const answered = new Set<ThreadKey>();
 			for (const r of results) {
+				const origin = scraperResultOrigin(r);
+				const key = threadKey(origin, r.id);
+				answered.add(key);
 				if (r.result === 'changed') {
-					checks.set(r.id, {
+					checks.set(key, {
 						version: r.thread.version,
 						lastChange: r.lastChange,
-						scraped: scrapedFromF95Thread(r.thread, r.status)
+						scraped:
+							origin === 'LewdCorner'
+								? scrapedFromLcThread(r.thread, r.status)
+								: scrapedFromF95Thread(r.thread, r.status)
 					});
 				} else if (r.result === 'unchanged') {
-					checks.set(r.id, {
-						version: gameByThreadId.get(r.id)?.gameVersion ?? null,
+					checks.set(key, {
+						version: gameByKey.get(key)?.gameVersion ?? null,
 						lastChange: r.lastChange,
 						scraped: null
 					});
 				} else if (r.result === 'failed') {
-					issues.push({
-						stage: 'checker_payload',
-						message: `Vérification F95 échouée (${r.kind})`,
-						threadId: r.id,
-						detail: r.message
-					});
+					if (r.kind === 'rate_limited') {
+						// Quota LewdCorner atteint : repris au passage suivant, pas une anomalie.
+						rateLimited += 1;
+					} else if (CONFIG_FAILURE_MESSAGE[r.kind]) {
+						const prev = configFailures.get(r.kind);
+						configFailures.set(r.kind, {
+							count: (prev?.count ?? 0) + 1,
+							detail: prev?.detail ?? r.message
+						});
+					} else {
+						issues.push({
+							stage: 'checker_payload',
+							message: `Vérification ${ORIGIN_LABEL[origin]} échouée (${r.kind})`,
+							threadId: r.id,
+							detail: r.message
+						});
+					}
 				}
-				// `not_found` : thread supprimé ou privé, ignoré comme avec checker.php.
+				// `not_found` : thread supprimé ou privé (ou, sur LC, invisible pour la clé), ignoré.
 			}
+			// Un scraper antérieur à LewdCorner répond pour F95 et omet les threads LC.
+			missing += batch.filter((g) => !answered.has(threadKey(g.origin, g.threadId))).length;
 		} catch (error) {
 			// Le scraper est externe : une panne ne doit pas faire tomber tout l'auto-check.
 			appLogWarn(logSource, 'auto-check : appel scraper échoué', error);
 			issues.push({
 				stage: 'checker_fetch',
-				message: 'Erreur réseau/JSON scraper F95',
-				detail: `${error instanceof Error ? error.message : String(error)} (threads=${batch.map((g) => g.threadId).join(',')})`
+				message: 'Erreur réseau/JSON scraper',
+				detail: `${error instanceof Error ? error.message : String(error)} (threads=${batch.map((g) => threadKey(g.origin, g.threadId)).join(',')})`
 			});
 		}
+	}
+
+	for (const [kind, { count, detail }] of configFailures) {
+		issues.push({
+			stage: 'checker_config',
+			message: CONFIG_FAILURE_MESSAGE[kind]?.(count) ?? `Scraper : ${kind}`,
+			detail
+		});
+	}
+	if (missing > 0) {
+		issues.push({
+			stage: 'checker_payload',
+			message: `${missing} thread(s) sans réponse du scraper (version sans LewdCorner ?)`
+		});
+	}
+	if (rateLimited > 0) {
+		logApp({
+			level: 'info',
+			source: logSource,
+			message: 'auto-check versions : quota LewdCorner atteint, jeux reportés',
+			meta: { rateLimited }
+		});
 	}
 
 	return checks;
@@ -136,7 +209,7 @@ export type RunAutoCheckVersionsOptions = {
 };
 
 /**
- * Champs `game` que l’auto-check peut écraser après un scrape F95.
+ * Champs `game` que l’auto-check peut écraser après un scrape (F95Zone ou LewdCorner).
  * `name` et `description` sont exclus : le titre du fil peut changer sans refléter la fiche locale.
  */
 function autoCheckGamePatchFromScrape(scraped: ScrapedThreadGame) {
@@ -189,7 +262,7 @@ export async function runAutoCheckVersions(
 				gameLink: table.game.link,
 				gameWebsite: table.game.website,
 				gameVersion: table.game.gameVersion,
-				gameF95LastChange: table.game.f95LastChange,
+				gameLastChange: table.game.lastChange,
 				threadId: table.game.threadId,
 				translationId: table.gameTranslation.id,
 				translationName: table.gameTranslation.translationName,
@@ -204,7 +277,7 @@ export async function runAutoCheckVersions(
 			.innerJoin(table.game, eq(table.game.id, table.gameTranslation.gameId))
 			.where(
 				and(
-					eq(table.game.website, 'f95z'),
+					inArray(table.game.website, ['f95z', 'lc']),
 					eq(table.game.gameAutoCheck, true),
 					eq(table.gameTranslation.ac, true),
 					isNotNull(table.game.threadId)
@@ -239,21 +312,24 @@ export async function runAutoCheckVersions(
 				gameImage: string | null;
 				gameLink: string | null;
 				gameVersion: string | null;
-				f95LastChange: number | null;
+				lastChange: number | null;
 				threadId: number;
+				origin: ScraperOrigin;
 				threadUrl: string | null;
 			}
 		>();
 		for (const row of rows) {
-			if (row.threadId == null) continue;
+			const origin = scraperOriginForWebsite(row.gameWebsite);
+			if (row.threadId == null || !origin) continue;
 			uniqueByGame.set(row.gameId, {
 				gameId: row.gameId,
 				gameName: row.gameName,
 				gameImage: row.gameImage,
 				gameLink: row.gameLink,
 				gameVersion: row.gameVersion,
-				f95LastChange: row.gameF95LastChange,
+				lastChange: row.gameLastChange,
 				threadId: row.threadId,
+				origin,
 				threadUrl: resolveGameThreadLink({
 					link: row.gameLink,
 					threadId: row.threadId,
@@ -262,8 +338,11 @@ export async function runAutoCheckVersions(
 			});
 		}
 
-		const checks = await fetchF95Checks(Array.from(uniqueByGame.values()), issues, logSource);
-		const versions = new Map(Array.from(checks, ([threadId, c]) => [threadId, c.version]));
+		const checks = await fetchThreadChecks(Array.from(uniqueByGame.values()), issues, logSource);
+		const checkFor = (g: { origin: ScraperOrigin; threadId: number }) =>
+			checks.get(threadKey(g.origin, g.threadId));
+		const checkerVersionFor = (g: { origin: ScraperOrigin; threadId: number }) =>
+			checkFor(g)?.version;
 
 		type UniqueGameRow = {
 			gameId: string;
@@ -271,8 +350,9 @@ export async function runAutoCheckVersions(
 			gameImage: string | null;
 			gameLink: string | null;
 			gameVersion: string | null;
-			f95LastChange: number | null;
+			lastChange: number | null;
 			threadId: number;
+			origin: ScraperOrigin;
 			threadUrl: string | null;
 		};
 
@@ -280,11 +360,11 @@ export async function runAutoCheckVersions(
 			rows.filter((r) => r.gameId === gameId).map((r) => ({ ac: r.ac, version: r.version }));
 
 		const gameNeedsCheckerBump = (g: UniqueGameRow) =>
-			needsF95VersionBump(versions.get(g.threadId), g.gameVersion, gameTranslationsFor(g.gameId));
+			needsF95VersionBump(checkerVersionFor(g), g.gameVersion, gameTranslationsFor(g.gameId));
 
 		const gameIsCheckerAligned = (g: UniqueGameRow) =>
 			isF95CheckerVersionAligned(
-				versions.get(g.threadId),
+				checkerVersionFor(g),
 				g.gameVersion,
 				gameTranslationsFor(g.gameId)
 			);
@@ -299,13 +379,13 @@ export async function runAutoCheckVersions(
 		// traitement s'interrompt avant, ils seront revérifiés au passage suivant.
 		const changedGameIdSet = new Set(changedGames.map((g) => g.gameId));
 		for (const g of uniqueByGame.values()) {
-			const check = checks.get(g.threadId);
-			if (!check || changedGameIdSet.has(g.gameId) || check.lastChange === g.f95LastChange) {
+			const check = checkFor(g);
+			if (!check || changedGameIdSet.has(g.gameId) || check.lastChange === g.lastChange) {
 				continue;
 			}
 			await db
 				.update(table.game)
-				.set({ f95LastChange: check.lastChange })
+				.set({ lastChange: check.lastChange })
 				.where(eq(table.game.id, g.gameId));
 		}
 
@@ -394,18 +474,18 @@ export async function runAutoCheckVersions(
 		const translatorLinesByTranslatorId = new Map<string, TranslatorVersionBumpLine[]>();
 
 		for (const game of changedGames) {
-			const newVersion = normalizeCheckerVersion(versions.get(game.threadId));
+			const newVersion = normalizeCheckerVersion(checkerVersionFor(game));
 			if (!newVersion) continue;
 
 			const isActualVersionBump = hasF95CheckerGameVersionChange(
-				versions.get(game.threadId),
+				checkerVersionFor(game),
 				game.gameVersion
 			);
 			await db
 				.update(table.game)
 				.set({
 					gameVersion: newVersion,
-					f95LastChange: checks.get(game.threadId)?.lastChange ?? game.f95LastChange,
+					lastChange: checkFor(game)?.lastChange ?? game.lastChange,
 					updatedAt: new Date()
 				})
 				.where(eq(table.game.id, game.gameId));
@@ -422,7 +502,7 @@ export async function runAutoCheckVersions(
 			});
 
 			// Pas de données si le thread n'a pas bougé (seules les traductions étaient désalignées).
-			const scraped = checks.get(game.threadId)?.scraped;
+			const scraped = checkFor(game)?.scraped;
 			if (scraped) {
 				try {
 					if (scraped.image?.trim()) {
@@ -460,7 +540,7 @@ export async function runAutoCheckVersions(
 					});
 					issues.push({
 						stage: 'scrape',
-						message: 'Scrape F95 non bloquant échoué',
+						message: `Mise à jour ${ORIGIN_LABEL[game.origin]} depuis le scrape échouée (non bloquant)`,
 						gameId: game.gameId,
 						gameName: game.gameName,
 						threadId: game.threadId,

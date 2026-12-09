@@ -1,4 +1,5 @@
-/** L’auto-check jeu (et traduction) n’est autorisé que pour F95Zone. */
+/** L’auto-check jeu (et traduction) est autorisé pour F95Zone et LewdCorner (via le scraper). */
 export function gameAutoCheckEnabledForWebsite(website: string | null | undefined): boolean {
-	return (website ?? '').trim() === 'f95z';
+	const w = (website ?? '').trim();
+	return w === 'f95z' || w === 'lc';
 }
