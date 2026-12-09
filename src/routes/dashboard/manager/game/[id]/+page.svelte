@@ -166,8 +166,7 @@
 				headers: {
 					'Content-Type': 'application/json'
 				},
-				// Même source que l'auto-check, pour que la version enregistrée lui soit comparable.
-				body: JSON.stringify({ threadId: game.threadId, website: game.website, source: 'checker' })
+				body: JSON.stringify({ threadId: game.threadId, website: game.website })
 			});
 
 			const payload = await response.json();
