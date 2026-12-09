@@ -12,7 +12,10 @@
 	import { newToast } from '#lib/stores';
 	import type { FormGameType } from '#lib/types';
 	import { gameAutoCheckEnabledForWebsite } from '#lib/utils/game-auto-check';
-	import { normalizeGameImageForStorage } from '#lib/utils/game-form-validation';
+	import {
+		gameImageRequiredForEdit,
+		normalizeGameImageForStorage
+	} from '#lib/utils/game-form-validation';
 	import { validateGameLinkFields } from '#lib/utils/link-validation';
 	import { untrack } from 'svelte';
 	import type { PageData } from './$types';
@@ -75,6 +78,13 @@
 	});
 
 	const editGameAutoCheckAllowed = $derived(gameAutoCheckEnabledForWebsite(game.website));
+
+	/** Même règle que l’API : la vignette reste facultative pour un jeu LewdCorner. */
+	const imageRequired = $derived(
+		gameImageRequiredForEdit(data.game.website, game.website, {
+			gameAutoCheck: editGameAutoCheckAllowed ? game.gameAutoCheck : false
+		})
+	);
 
 	const fieldErrors = $derived.by(() => {
 		const errs: Record<string, boolean> = {};
@@ -200,7 +210,14 @@
 				bind:game
 			/>
 			<Input step={STEP} active={ACTIVE} name="link" title="Lien du thread" type="text" bind:game />
-			<InputImage step={STEP} active={ACTIVE} name="image" title="URL de l'image" bind:game />
+			<InputImage
+				step={STEP}
+				active={ACTIVE}
+				name="image"
+				title="URL de l'image"
+				required={imageRequired}
+				bind:game
+			/>
 			<Textarea step={STEP} active={ACTIVE} name="tags" title="Tags" bind:game />
 			<Textarea
 				step={STEP}
