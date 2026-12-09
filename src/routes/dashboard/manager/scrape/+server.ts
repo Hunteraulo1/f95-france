@@ -20,11 +20,9 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 	try {
 		const body = await request.json();
-		const { website, threadId, source } = body as {
+		const { website, threadId } = body as {
 			website?: ScrapeWebsite | 'other';
 			threadId?: number | string;
-			/** `checker` : même source que l’auto-check (actualisation d’un jeu). */
-			source?: 'checker';
 		};
 
 		if (!website || typeof threadId === 'undefined' || threadId === null) {
@@ -48,11 +46,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			return json({ error: 'ID de thread invalide' }, { status: 400 });
 		}
 
-		const scrapedData = await scrapeThread(
-			website,
-			numericThreadId,
-			source === 'checker' ? 'checker' : 'default'
-		);
+		const scrapedData = await scrapeThread(website, numericThreadId);
 
 		return json({ success: true, data: scrapedData });
 	} catch (error) {
