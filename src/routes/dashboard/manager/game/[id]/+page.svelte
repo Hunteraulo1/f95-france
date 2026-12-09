@@ -11,6 +11,7 @@
 		normalizeCheckerVersion
 	} from '#lib/utils/f95-checker-alignment';
 	import { getGameEngineHexColor, getGameEngineLabel } from '#lib/utils/game-engine-colors';
+	import { gameAutoCheckEnabledForWebsite } from '#lib/utils/game-auto-check';
 	import { resolveGameImageSrc } from '#lib/utils/game-image-url';
 	import {
 		getTranslationProgressLabel,
@@ -72,11 +73,13 @@
 			minute: '2-digit'
 		});
 
-	/** Actualisation manuelle depuis le thread : F95Zone + auto-check jeu activé */
-	const refreshManualBlocked = $derived(game.website !== 'f95z' || game.gameAutoCheck === false);
+	/** Actualisation manuelle depuis le thread : F95Zone ou LewdCorner + auto-check jeu activé */
+	const refreshManualBlocked = $derived(
+		!gameAutoCheckEnabledForWebsite(game.website) || game.gameAutoCheck === false
+	);
 	const refreshManualBlockedReason = $derived(
-		game.website !== 'f95z'
-			? "L'actualisation manuelle n'est disponible que pour les jeux F95Zone."
+		!gameAutoCheckEnabledForWebsite(game.website)
+			? "L'actualisation manuelle n'est disponible que pour les jeux F95Zone et LewdCorner."
 			: game.gameAutoCheck === false
 				? "L'actualisation manuelle nécessite l'auto-check jeu activé."
 				: undefined
@@ -130,10 +133,11 @@
 	};
 
 	const refreshGame = async () => {
-		if (game.website !== 'f95z') {
+		if (!gameAutoCheckEnabledForWebsite(game.website)) {
 			newToast({
 				alertType: 'warning',
-				message: "L'actualisation manuelle n'est disponible que pour les jeux F95Zone."
+				message:
+					"L'actualisation manuelle n'est disponible que pour les jeux F95Zone et LewdCorner."
 			});
 			return;
 		}
@@ -162,7 +166,8 @@
 				headers: {
 					'Content-Type': 'application/json'
 				},
-				body: JSON.stringify({ threadId: game.threadId, website: game.website })
+				// Même source que l'auto-check, pour que la version enregistrée lui soit comparable.
+				body: JSON.stringify({ threadId: game.threadId, website: game.website, source: 'checker' })
 			});
 
 			const payload = await response.json();
@@ -540,12 +545,12 @@
 									Version jeu : {game.gameVersion}
 								</span>
 							{/if}
-							{#if canManageGameAutoCheck && game.website === 'f95z'}
+							{#if canManageGameAutoCheck && gameAutoCheckEnabledForWebsite(game.website)}
 								<span
 									class="badge badge-lg {game.gameAutoCheck !== false
 										? 'badge-success'
 										: 'badge-ghost'}"
-									title="Suivi automatique des versions F95 sur ce jeu"
+									title="Suivi automatique des versions du thread sur ce jeu"
 								>
 									Auto-check jeu : {game.gameAutoCheck !== false ? 'activé' : 'désactivé'}
 								</span>

@@ -13,6 +13,8 @@
 		invalid?: boolean;
 		warn?: boolean;
 		readonly?: boolean;
+		/** Champ obligatoire côté navigateur. Faux pour un jeu dont la vignette est facultative (LC). */
+		required?: boolean;
 	}
 
 	const {
@@ -23,7 +25,8 @@
 		game = $bindable(),
 		invalid = false,
 		warn = false,
-		readonly = false
+		readonly = false,
+		required = true
 	}: Props = $props();
 
 	if (!game) throw new Error('no game data');
@@ -41,7 +44,7 @@
 		},
 		onfocusout: (e: FocusEvent) =>
 			(e.currentTarget as HTMLInputElement).nextElementSibling?.classList.add('hidden'),
-		required: !readonly,
+		required: required && !readonly,
 		readonly,
 		disabled: readonly
 	}));
