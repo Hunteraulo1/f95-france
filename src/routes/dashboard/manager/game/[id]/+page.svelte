@@ -398,16 +398,19 @@
 											· <span class="text-base-content/70">créée par</span>
 											<a
 												class="link font-semibold link-hover"
-												href={`/dashboard/profile/${sub.username}`}>{sub.username}</a
+												href={`/dashboard/profile/${sub.username}`}
 											>
+												{sub.username}
+											</a>
 										{/if}
 										{#if sub.openedByUsername}
 											· <span class="text-base-content/70">ouverte par</span>
 											<a
 												class="link font-semibold link-hover"
 												href={`/dashboard/profile/${sub.openedByUsername}`}
-												>{sub.openedByUsername}</a
 											>
+												{sub.openedByUsername}
+											</a>
 										{/if}
 										· {formatSubmissionDate(sub.createdAt)}
 										{#if sub.status === 'opened'}
@@ -520,19 +523,22 @@
 								<span
 									class="badge border-0 badge-lg text-white"
 									style="background-color: {getGameEngineHexColor(eng)}"
-									>{getGameEngineLabel(eng)}</span
 								>
+									{getGameEngineLabel(eng)}
+								</span>
 							{:else}
 								<span
 									class="badge badge-ghost badge-lg"
-									title="Aucune traduction ou moteur non renseigné">Aucun moteur</span
+									title="Aucune traduction ou moteur non renseigné"
 								>
+									Aucun moteur
+								</span>
 							{/each}
 
 							{#if game.gameVersion}
-								<span class="badge badge-lg badge-accent" title="Version du jeu"
-									>Version jeu : {game.gameVersion}</span
-								>
+								<span class="badge badge-lg badge-accent" title="Version du jeu">
+									Version jeu : {game.gameVersion}
+								</span>
 							{/if}
 							{#if canManageGameAutoCheck && game.website === 'f95z'}
 								<span
@@ -690,8 +696,9 @@
 											<span
 												class="badge border-0 text-nowrap text-white"
 												style="background-color: {getGameEngineHexColor(translation.gameType)}"
-												>{getGameEngineLabel(translation.gameType)}</span
 											>
+												{getGameEngineLabel(translation.gameType)}
+											</span>
 										</td>
 										<td>
 											<span class="badge text-nowrap badge-info">
@@ -730,8 +737,10 @@
 												</a>
 												<button
 													class="btn btn-error btn-sm"
-													onclick={() => confirmDeleteTranslation(translation)}>Supprimer</button
+													onclick={() => confirmDeleteTranslation(translation)}
 												>
+													Supprimer
+												</button>
 											</div>
 										</td>
 									</tr>

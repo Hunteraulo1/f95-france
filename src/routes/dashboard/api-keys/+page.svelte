@@ -81,9 +81,9 @@
 		<div role="alert" class="alert alert-warning">
 			<div class="flex flex-col gap-2">
 				<span class="font-medium">Copiez cette clé maintenant — elle ne sera plus affichée.</span>
-				<code class="rounded bg-base-100 p-2 text-sm break-all text-base-content select-all"
-					>{showNewKey ? newKey : maskedNewKey}</code
-				>
+				<code class="rounded bg-base-100 p-2 text-sm break-all text-base-content select-all">
+					{showNewKey ? newKey : maskedNewKey}
+				</code>
 				<div class="flex flex-wrap items-center gap-2">
 					<button
 						type="button"
@@ -181,12 +181,12 @@
 						<td>{row.label || '—'}</td>
 						<td>{row.requestsPerMinute}</td>
 						<td class="tabular-nums">{formatCount(row.totalRequestCount)}</td>
-						<td
-							>{new Intl.DateTimeFormat('fr-FR', {
+						<td>
+							{new Intl.DateTimeFormat('fr-FR', {
 								dateStyle: 'short',
 								timeStyle: 'short'
-							}).format(new Date(row.createdAt))}</td
-						>
+							}).format(new Date(row.createdAt))}
+						</td>
 						<td>
 							{#if row.expiresAt}
 								{new Intl.DateTimeFormat('fr-FR', {

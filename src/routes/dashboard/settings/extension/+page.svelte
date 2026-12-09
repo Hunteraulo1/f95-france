@@ -51,9 +51,9 @@
 				<div class="flex flex-col gap-1">
 					<h3 class="font-semibold">Lier un appareil</h3>
 					<p class="text-sm text-base-content/70">
-						Générez un code, puis dans l’extension&nbsp;: <strong
-							>Paramètres → Lier le compte</strong
-						>
+						Générez un code, puis dans l’extension&nbsp;: <strong>
+							Paramètres → Lier le compte
+						</strong>
 						et collez le code. Le code est valable {data.linkCodeTtlMinutes} minutes et à usage unique.
 					</p>
 				</div>

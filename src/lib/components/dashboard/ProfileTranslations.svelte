@@ -126,9 +126,9 @@
 							{#each list.items as t (t.id)}
 								<tr>
 									<td class="font-medium">
-										<a class="link link-hover" href="/dashboard/manager/game/{t.game.id}"
-											>{t.game.name}</a
-										>
+										<a class="link link-hover" href="/dashboard/manager/game/{t.game.id}">
+											{t.game.name}
+										</a>
 									</td>
 									<td>
 										<div class="flex flex-col">
@@ -137,9 +137,9 @@
 										</div>
 									</td>
 									<td>
-										<span class={`badge badge-sm text-nowrap ${statusBadge(t.status)}`}
-											>{labelStatus(t.status)}</span
-										>
+										<span class={`badge badge-sm text-nowrap ${statusBadge(t.status)}`}>
+											{labelStatus(t.status)}
+										</span>
 									</td>
 									<td class="text-xs whitespace-nowrap">
 										{#if t.isOutdated}

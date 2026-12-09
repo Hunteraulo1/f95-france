@@ -282,7 +282,7 @@
 		}
 	});
 
-	/** Auto-check : uniquement F95Zone ; traduction seulement si auto-check jeu actif. */
+	/** Auto-check : F95Zone et LewdCorner ; traduction seulement si auto-check jeu actif. */
 	$effect(() => {
 		if (!gameAutoCheckEnabledForWebsite(game.website)) {
 			game.gameAutoCheck = false;

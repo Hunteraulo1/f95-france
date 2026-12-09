@@ -8,7 +8,8 @@ import { eq } from 'drizzle-orm';
 export { gameAutoCheckEnabledForWebsite } from '#lib/utils/game-auto-check';
 
 /**
- * Valeur à persister pour `game.game_auto_check` : forcée à `false` si le site n’est pas F95Zone.
+ * Valeur à persister pour `game.game_auto_check` : forcée à `false` si le site n’est ni F95Zone
+ * ni LewdCorner.
  */
 export function resolveGameAutoCheckForWebsite(
 	website: string,
@@ -21,8 +22,8 @@ export function resolveGameAutoCheckForWebsite(
 }
 
 /**
- * Indique si une traduction *peut* avoir l’auto-check activé : F95 + auto-check jeu actif.
- * Règle : `ac === true` ⇒ auto-check jeu actif (et F95) ; l’inverse est faux : jeu avec auto-check
+ * Indique si une traduction *peut* avoir l’auto-check activé : F95 ou LC + auto-check jeu actif.
+ * Règle : `ac === true` ⇒ auto-check jeu actif (et F95 ou LC) ; l’inverse est faux : jeu avec auto-check
  * activé n’impose pas `ac` sur les traductions.
  */
 export async function getGameAllowsTranslationAutoCheck(gameId: string): Promise<boolean> {

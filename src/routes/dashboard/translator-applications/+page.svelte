@@ -73,9 +73,9 @@
 			<div class="card w-full border border-base-300 bg-base-100 shadow-xl">
 				<div class="card-body gap-3">
 					<div class="flex flex-wrap items-center gap-2">
-						<span class="font-semibold"
-							>{application.applicant?.username ?? 'Utilisateur inconnu'}</span
-						>
+						<span class="font-semibold">
+							{application.applicant?.username ?? 'Utilisateur inconnu'}
+						</span>
 						<div class="badge {badge.class}">{badge.label}</div>
 						{#if application.claimedTranslator}
 							<a

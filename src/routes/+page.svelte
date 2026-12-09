@@ -107,14 +107,15 @@
 							class="pointer-events-none absolute inset-0 bg-linear-to-b from-black/55 via-black/15 to-transparent"
 							aria-hidden="true"
 						></div>
-						<div class="card-body relative z-10 flex h-full flex-col justify-start gap-3 p-4">
+						<div class="relative z-10 card-body flex h-full flex-col justify-start gap-3 p-4">
 							<div
 								class="flex flex-col items-start justify-between gap-3 text-neutral-content drop-shadow-sm"
 							>
 								<span
 									class={statusClass(update.updateStatus) + ' text-xs font-semibold text-nowrap'}
-									>{statusLabel(update.updateStatus)}</span
 								>
+									{statusLabel(update.updateStatus)}
+								</span>
 								<h3 class="card-title line-clamp-1 text-lg">
 									{update.game.name ?? 'Jeu inconnu'}
 								</h3>

@@ -174,7 +174,7 @@
 						{/if}
 					</div>
 
-					<div class="min-w-0 list-col-grow">
+					<div class="list-col-grow min-w-0">
 						{#if translator.profileHref}
 							<a href={translator.profileHref} class="link font-medium link-hover">
 								{translator.name}
@@ -207,7 +207,7 @@
 										</div>
 										<ul
 											tabindex="-1"
-											class="menu dropdown-content z-50 mt-1 w-full rounded-box border border-base-300 bg-base-100 p-2 shadow-lg"
+											class="dropdown-content menu z-50 mt-1 w-full rounded-box border border-base-300 bg-base-100 p-2 shadow-lg"
 										>
 											{#each translator.pages as page, pageIndex (`${translator.id}-${page.url}`)}
 												<li>

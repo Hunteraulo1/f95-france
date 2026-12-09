@@ -384,9 +384,9 @@
 							<legend class="fieldset-legend">Apparence</legend>
 							{#if profileCustomize.background}
 								<label class="input flex w-full items-start">
-									<span class="label h-full"
-										>URL de l'image de fond ({PROFILE_BACKGROUND_SIZE_LABEL})</span
-									>
+									<span class="label h-full">
+										URL de l'image de fond ({PROFILE_BACKGROUND_SIZE_LABEL})
+									</span>
 									<input
 										type="url"
 										name="profileBackgroundUrl"
@@ -414,10 +414,10 @@
 							{/if}
 							{#if profileCustomize.cursor}
 								<label class="input flex w-full items-start">
-									<span class="label h-full"
-										>Curseur (URL image, affiché en {PROFILE_CURSOR_DISPLAY_PX}×{PROFILE_CURSOR_DISPLAY_PX}
-										px)</span
-									>
+									<span class="label h-full">
+										Curseur (URL image, affiché en {PROFILE_CURSOR_DISPLAY_PX}×{PROFILE_CURSOR_DISPLAY_PX}
+										px)
+									</span>
 									<input
 										type="url"
 										name="profileCursorUrl"

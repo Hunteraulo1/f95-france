@@ -211,9 +211,9 @@
 										</div>
 									</div>
 									<span class="flex min-w-0 flex-col">
-										<span class={roleBadgeClass(member.role, member.badgeStyle)}
-											>{member.username}</span
-										>
+										<span class={roleBadgeClass(member.role, member.badgeStyle)}>
+											{member.username}
+										</span>
 										<span class="text-xs opacity-60">{member.roleLabel}</span>
 										<span class="text-xs opacity-60">
 											{#if member.lastConnectionAt}
@@ -337,8 +337,9 @@
 								{#snippet label(option)}
 									<span
 										class="text-sm font-medium {roleBadgeClass(selectedRole.slug, option.value)}"
-										>{option.label}</span
 									>
+										{option.label}
+									</span>
 								{/snippet}
 							</RoleOptionRadios>
 							<fieldset class="fieldset">

@@ -192,8 +192,9 @@
 														<span
 															class="badge border-0 badge-sm text-white"
 															style="background-color: {getGameEngineHexColor(eng)}"
-															>{getGameEngineLabel(eng)}</span
 														>
+															{getGameEngineLabel(eng)}
+														</span>
 													{/each}
 												{:else}
 													<span class="badge badge-ghost badge-sm">Aucun moteur</span>

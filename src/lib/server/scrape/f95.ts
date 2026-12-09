@@ -102,6 +102,23 @@ export const scrapedFromF95Thread = (
 	};
 };
 
+/**
+ * Même conversion pour un thread LewdCorner renvoyé par le scraper (`origin: 'LewdCorner'`).
+ * Seule l’image diffère : une miniature publique `lewdcorner.com/data/…/thumbs/…`, sans le
+ * `thumb/` propre à F95. Les tags LC n’étant pas encore exposés (`tags: []`), `tags` reste nul :
+ * l’auto-check conserve ceux du jeu.
+ */
+export const scrapedFromLcThread = (
+	thread: F95ScraperThread,
+	status: F95ScraperThreadStatus
+): ScrapedThreadGame => {
+	const imageUrl = thread.imageUrl?.trim();
+	return {
+		...scrapedFromF95Thread({ ...thread, imageUrl: null, tags: [] }, status),
+		image: imageUrl ? resolveGameImageSrc(imageUrl, { website: 'lc' }) || null : null
+	};
+};
+
 export const scrapeF95Thread = async (threadId: number): Promise<ScrapedThreadGame> => {
 	if (!threadId || Number.isNaN(threadId)) {
 		throw new Error('threadId invalide');

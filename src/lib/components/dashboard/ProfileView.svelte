@@ -151,9 +151,9 @@
 			{#if linkedTranslator}
 				<p class="text-sm text-base-content/70">Traducteur : {linkedTranslator.name}</p>
 			{/if}
-			<span class="badge text-nowrap {roleBadgeClass(user.role, $roleBadgeStyles[user.role])}"
-				>{roles[user.role] ?? user.role}</span
-			>
+			<span class="badge text-nowrap {roleBadgeClass(user.role, $roleBadgeStyles[user.role])}">
+				{roles[user.role] ?? user.role}
+			</span>
 			<p class="text-sm text-base-content/60">
 				Membre depuis: {new Date(user.createdAt).toLocaleDateString('fr-FR')}
 			</p>

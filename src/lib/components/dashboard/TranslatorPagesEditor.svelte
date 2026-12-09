@@ -53,9 +53,9 @@
 		>
 			<div class="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center">
 				{#if index === 0}
-					<span class="badge shrink-0 self-start badge-sm badge-primary sm:self-center"
-						>Lien principal</span
-					>
+					<span class="badge shrink-0 self-start badge-sm badge-primary sm:self-center">
+						Lien principal
+					</span>
 				{/if}
 				<input
 					type="text"
@@ -109,6 +109,6 @@
 	{/each}
 </div>
 
-<button type="button" class="btn mt-2 btn-outline btn-sm" onclick={addPage}
-	>+ Ajouter une page</button
->
+<button type="button" class="btn mt-2 btn-outline btn-sm" onclick={addPage}>
+	+ Ajouter une page
+</button>
