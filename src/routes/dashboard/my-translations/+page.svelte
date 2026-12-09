@@ -345,9 +345,9 @@
 					{#each list.items as t (t.id)}
 						<tr>
 							<td class="font-semibold">
-								<a class="link link-hover" href={`/dashboard/manager/game/${t.game.id}`}
-									>{t.game.name}</a
-								>
+								<a class="link link-hover" href={`/dashboard/manager/game/${t.game.id}`}>
+									{t.game.name}
+								</a>
 							</td>
 							<td>
 								<div class="flex flex-col">
@@ -370,9 +370,9 @@
 								{/if}
 							</td>
 							<td class="text-center text-nowrap">
-								<span class={`badge badge-sm ${statusBadge(t.status)}`}
-									>{labelStatus(t.status)}</span
-								>
+								<span class={`badge badge-sm ${statusBadge(t.status)}`}>
+									{labelStatus(t.status)}
+								</span>
 							</td>
 							<td
 								class="max-w-40 overflow-hidden text-sm text-nowrap text-ellipsis hover:overflow-visible"

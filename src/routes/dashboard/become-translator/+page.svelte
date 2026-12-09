@@ -136,9 +136,9 @@
 						})}
 					>
 						<input type="hidden" name="applicationId" value={data.application.id} />
-						<button type="submit" class="btn btn-outline btn-error btn-sm"
-							>Annuler la candidature</button
-						>
+						<button type="submit" class="btn btn-outline btn-error btn-sm">
+							Annuler la candidature
+						</button>
 					</form>
 				{/if}
 			</div>
@@ -192,9 +192,9 @@
 									oninput={onClaimQueryInput}
 								/>
 								{#if claimSelected}
-									<button type="button" class="btn btn-outline btn-sm" onclick={clearClaim}
-										>Retirer</button
-									>
+									<button type="button" class="btn btn-outline btn-sm" onclick={clearClaim}>
+										Retirer
+									</button>
 								{/if}
 							</div>
 							{#if claimResults.length > 0}

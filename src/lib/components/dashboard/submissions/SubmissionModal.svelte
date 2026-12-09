@@ -274,7 +274,7 @@
 </script>
 
 {#if submission}
-	<div class="modal modal-open">
+	<div class="modal-open modal">
 		<div class="modal-box flex max-h-[90vh] max-w-7xl flex-col">
 			<SubmissionModalHeader {submission} />
 
@@ -311,10 +311,10 @@
 							{/if}
 							{#if canAdminManageStatusOnly}
 								<div class="mb-4 alert alert-info">
-									<span
-										>Les données de suppression ne sont pas modifiables — validez ou refusez la
-										demande.</span
-									>
+									<span>
+										Les données de suppression ne sont pas modifiables — validez ou refusez la
+										demande.
+									</span>
 								</div>
 							{/if}
 							<form
@@ -434,8 +434,10 @@
 											type="button"
 											class="btn"
 											disabled={submitting}
-											onclick={() => onClose()}>Annuler</button
+											onclick={() => onClose()}
 										>
+											Annuler
+										</button>
 										<button type="submit" class="btn gap-2 btn-primary" disabled={submitting}>
 											{#if submitting}
 												<span class="loading loading-sm loading-spinner"></span>
@@ -469,9 +471,9 @@
 							>
 								<input type="hidden" name="submissionId" value={submission.id} />
 								<div class="modal-action mt-0">
-									<button type="submit" class="btn btn-outline btn-error"
-										>Annuler la soumission</button
-									>
+									<button type="submit" class="btn btn-outline btn-error">
+										Annuler la soumission
+									</button>
 								</div>
 							</form>
 						</div>

@@ -49,7 +49,7 @@
 
 {#if entry}
 	<div
-		class="modal modal-open"
+		class="modal-open modal"
 		role="dialog"
 		aria-modal="true"
 		aria-labelledby="restore-history-title"
@@ -91,9 +91,9 @@
 						<span class="badge badge-sm {getUpdateHistoryActionBadgeClass(entry.action)}">
 							{getUpdateHistoryActionLabel(entry.action)}
 						</span>
-						<span class="text-xs text-base-content/60"
-							>{formatUpdateHistoryDate(entry.createdAt)}</span
-						>
+						<span class="text-xs text-base-content/60">
+							{formatUpdateHistoryDate(entry.createdAt)}
+						</span>
 					</div>
 
 					<p class="text-sm text-base-content/70">

@@ -332,9 +332,9 @@
 					</select>
 				</label>
 				<label class="form-control flex flex-col">
-					<span class="label-text"
-						>Recherche <span class="text-sm">(route, IP ou payload)</span></span
-					>
+					<span class="label-text">
+						Recherche <span class="text-sm">(route, IP ou payload)</span>
+					</span>
 					<input
 						type="text"
 						name="q"
@@ -482,9 +482,9 @@
 										<span class={`badge ${methodBadge(log.method)}`}>{log.method}</span>
 									</td>
 									<td class="max-w-sm">
-										<span class="block truncate font-mono text-sm" title={log.route}
-											>{log.route}</span
-										>
+										<span class="block truncate font-mono text-sm" title={log.route}>
+											{log.route}
+										</span>
 									</td>
 									<td>
 										<span class={`badge ${statusBadge(log.status)}`}>{log.status}</span>
@@ -496,8 +496,10 @@
 												class="font-semibold {roleUsernameClass(
 													userRole,
 													$roleBadgeStyles[userRole]
-												)}">{log.user.username}</span
+												)}"
 											>
+												{log.user.username}
+											</span>
 										{:else}
 											<span class="text-base-content/60">Anonyme</span>
 										{/if}

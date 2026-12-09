@@ -328,9 +328,9 @@
 					</select>
 				</label>
 				<label class="form-control flex flex-col">
-					<span class="label-text"
-						>Recherche <span class="text-sm">(message, source ou meta)</span></span
-					>
+					<span class="label-text">
+						Recherche <span class="text-sm">(message, source ou meta)</span>
+					</span>
 					<input
 						type="text"
 						name="q"
@@ -428,9 +428,9 @@
 										<span class={`badge ${levelBadge(log.level)}`}>{log.level}</span>
 									</td>
 									<td class="max-w-xs">
-										<span class="badge badge-outline font-mono text-xs" title={log.source}
-											>{log.source}</span
-										>
+										<span class="badge badge-outline font-mono text-xs" title={log.source}>
+											{log.source}
+										</span>
 									</td>
 									<td class="max-w-sm">
 										{#if log.message.length > 120}
@@ -443,9 +443,9 @@
 												{log.message}
 											</button>
 										{:else}
-											<span class="block truncate font-mono text-sm" title={log.message}
-												>{log.message}</span
-											>
+											<span class="block truncate font-mono text-sm" title={log.message}>
+												{log.message}
+											</span>
 										{/if}
 									</td>
 									<td class="max-w-xs">

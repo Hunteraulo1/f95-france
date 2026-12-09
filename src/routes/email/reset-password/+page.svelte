@@ -36,9 +36,9 @@
 					/>
 					<h1 class="mt-4 text-2xl font-bold">Mot de passe mis à jour</h1>
 					<p class="mt-2 text-sm text-base-content/70">{form.message}</p>
-					<a href="/dashboard/account/login?reset=1" class="btn mt-6 btn-block btn-primary"
-						>Se connecter</a
-					>
+					<a href="/dashboard/account/login?reset=1" class="btn mt-6 btn-block btn-primary">
+						Se connecter
+					</a>
 				</div>
 			{:else if showForm}
 				<div class="text-center">
@@ -128,9 +128,9 @@
 					<a href="/dashboard/account/forgot-password" class="btn mt-4 btn-block btn-ghost">
 						Demander un nouveau lien
 					</a>
-					<a href="/dashboard/account/login" class="mt-2 link text-sm link-primary"
-						>Retour à la connexion</a
-					>
+					<a href="/dashboard/account/login" class="mt-2 link text-sm link-primary">
+						Retour à la connexion
+					</a>
 				</div>
 			{/if}
 		</div>

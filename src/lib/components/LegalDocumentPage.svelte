@@ -49,8 +49,8 @@
 
 	<p class="text-center text-xs text-base-content/50">
 		Contenu synchronisé depuis le
-		<a class="link link-hover" href={sourceUrl} target="_blank" rel="noopener noreferrer"
-			>CDN F95 France</a
-		>.
+		<a class="link link-hover" href={sourceUrl} target="_blank" rel="noopener noreferrer">
+			CDN F95 France
+		</a>.
 	</p>
 </main>

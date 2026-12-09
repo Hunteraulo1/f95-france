@@ -31,11 +31,11 @@
 	<div class="card-body gap-6 sm:p-8">
 		<h2 class="mb-4 card-title text-2xl">Test MP traducteur (Auto-Check)</h2>
 		<p class="mb-4 text-base-content/70">
-			Envoie un MP Discord de test au traducteur choisi via le bot (<code class="text-xs"
-				>DISCORD_BOT_TOKEN</code
-			>). Si le MP est impossible (MP fermés, bot bloqué, ou bot non configuré), le message est
-			envoyé en repli sur le canal Discord « Traducteurs » — exactement le comportement utilisé par
-			l'auto-check.
+			Envoie un MP Discord de test au traducteur choisi via le bot (<code class="text-xs">
+				DISCORD_BOT_TOKEN
+			</code>). Si le MP est impossible (MP fermés, bot bloqué, ou bot non configuré), le message
+			est envoyé en repli sur le canal Discord « Traducteurs » — exactement le comportement utilisé
+			par l'auto-check.
 		</p>
 
 		<div class="mb-4 flex items-center justify-between rounded-lg bg-base-200 px-3 py-2 text-sm">

@@ -40,7 +40,7 @@
 </script>
 
 {#if open}
-	<div class="modal modal-open">
+	<div class="modal-open modal">
 		<div class="modal-box max-h-[90vh] max-w-7xl p-0">
 			<div class="p-8">
 				<h3 class="text-lg font-bold">Modifier le jeu</h3>
@@ -275,9 +275,9 @@
 								bind:checked={editingGame.gameAutoCheck}
 								disabled={!editGameAutoCheckAllowed}
 							/>
-							<span class="label-text"
-								>Auto-check jeu (autorise l’auto-check sur les traductions)</span
-							>
+							<span class="label-text">
+								Auto-check jeu (autorise l’auto-check sur les traductions)
+							</span>
 						</label>
 						<p class="mt-1 text-xs text-base-content/60">
 							À activer seulement si vous souhaitez un suivi automatique des versions côté
