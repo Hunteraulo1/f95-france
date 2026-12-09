@@ -44,11 +44,13 @@ export function autoCheckStatusBadgeClass(status: string): string {
 export function autoCheckIssueStageLabel(stage: string | null | undefined): string {
 	switch (stage) {
 		case 'checker_fetch':
-			return 'Checker F95 (réseau)';
+			return 'Scraper (réseau)';
 		case 'checker_payload':
-			return 'Checker F95 (réponse)';
+			return 'Scraper (réponse)';
+		case 'checker_config':
+			return 'Scraper (configuration)';
 		case 'scrape':
-			return 'Scrape F95';
+			return 'Scrape du thread';
 		case 'webhook_translators':
 			return 'Webhook traducteurs';
 		case 'webhook_proofreaders':
