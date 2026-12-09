@@ -104,20 +104,14 @@ export const scrapedFromF95Thread = (
 
 /**
  * Même conversion pour un thread LewdCorner renvoyé par le scraper (`origin: 'LewdCorner'`).
- * Seule l’image diffère : une miniature publique `lewdcorner.com/data/…/thumbs/…`, sans le
- * `thumb/` propre à F95. Les tags LC n’étant pas encore exposés (`tags: []`), `tags` reste nul :
- * l’auto-check conserve ceux du jeu.
+ * `image` et `tags` restent nuls : les jeux LC n’ont pas de vignette récupérée automatiquement, et
+ * le scraper n’expose pas encore les tags LC. L’auto-check et l’actualisation conservent donc
+ * l’image et les tags du jeu.
  */
 export const scrapedFromLcThread = (
 	thread: F95ScraperThread,
 	status: F95ScraperThreadStatus
-): ScrapedThreadGame => {
-	const imageUrl = thread.imageUrl?.trim();
-	return {
-		...scrapedFromF95Thread({ ...thread, imageUrl: null, tags: [] }, status),
-		image: imageUrl ? resolveGameImageSrc(imageUrl, { website: 'lc' }) || null : null
-	};
-};
+): ScrapedThreadGame => scrapedFromF95Thread({ ...thread, imageUrl: null, tags: [] }, status);
 
 /**
  * Thread LewdCorner lu par le scraper (API LewdCorner), la même source que l’auto-check : la
