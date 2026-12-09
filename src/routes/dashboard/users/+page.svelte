@@ -166,11 +166,11 @@
 	<div class="flex flex-wrap items-center justify-between gap-3">
 		<h2 class="text-lg font-semibold text-base-content">
 			Gestion des utilisateurs
-			<span class="text-sm font-normal opacity-70"
-				>({data.totalUsers} utilisateur{data.totalUsers > 1 ? 's' : ''}{data.q
+			<span class="text-sm font-normal opacity-70">
+				({data.totalUsers} utilisateur{data.totalUsers > 1 ? 's' : ''}{data.q
 					? ' trouvé' + (data.totalUsers > 1 ? 's' : '')
-					: ''})</span
-			>
+					: ''})
+			</span>
 		</h2>
 		<label class="input flex max-w-md min-w-48 items-center gap-2">
 			<span class="sr-only">Rechercher un utilisateur</span>

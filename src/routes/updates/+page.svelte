@@ -209,7 +209,7 @@
 			</span>
 		</div>
 
-		<div class="h-full min-w-0 gap-2 list-col-grow">
+		<div class="list-col-grow h-full min-w-0 gap-2">
 			<div class="flex w-full gap-2 text-nowrap">
 				{#if game.hasTranslation}
 					<dd class="flex flex-col items-start gap-1">
@@ -249,14 +249,14 @@
 
 			{#if game.hasTranslation}
 				<dd class="flex flex-col items-start gap-1">
-					<span class="font-medium"
-						>{formatTranslationVersionDisplay({
+					<span class="font-medium">
+						{formatTranslationVersionDisplay({
 							tversion: game.tversion,
 							referenceVersion: game.referenceVersion,
 							isOutdated: game.isOutdated,
 							isIntegrated: game.isIntegrated
-						})}</span
-					>
+						})}
+					</span>
 				</dd>
 			{:else}
 				<dd class="text-base-content/60">Aucune traduction enregistrée</dd>
@@ -406,9 +406,9 @@
 				{/if}
 			</div>
 			<div class="mt-1 card-actions justify-end">
-				<a href={resolve('/games/[id]', { id: game.id })} class="btn btn-ghost btn-sm"
-					>Voir la fiche</a
-				>
+				<a href={resolve('/games/[id]', { id: game.id })} class="btn btn-ghost btn-sm">
+					Voir la fiche
+				</a>
 				{#if game.link?.trim()}
 					<a
 						href={game.link}
@@ -489,9 +489,9 @@
 							{/if}
 						</p>
 						{#if hasFilters}
-							<a href={resolve('/updates')} class="btn btn-primary btn-sm"
-								>Réinitialiser les filtres</a
-							>
+							<a href={resolve('/updates')} class="btn btn-primary btn-sm">
+								Réinitialiser les filtres
+							</a>
 						{/if}
 					</div>
 				</div>

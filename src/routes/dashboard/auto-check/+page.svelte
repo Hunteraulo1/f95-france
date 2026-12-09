@@ -69,9 +69,9 @@
 	{#if data.runs.length === 0}
 		<div role="alert" class="alert">
 			<Clock3 size={20} />
-			<span
-				>Aucun run enregistré pour le moment. Lancez un auto-check ou attendez le prochain cron.</span
-			>
+			<span>
+				Aucun run enregistré pour le moment. Lancez un auto-check ou attendez le prochain cron.
+			</span>
 		</div>
 	{:else}
 		<div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)]">
@@ -134,9 +134,9 @@
 								<span class="badge {autoCheckStatusBadgeClass(selectedRun.status)}">
 									{autoCheckStatusLabel(selectedRun.status)}
 								</span>
-								<span class="badge badge-outline"
-									>{autoCheckTriggerLabel(selectedRun.triggerSource)}</span
-								>
+								<span class="badge badge-outline">
+									{autoCheckTriggerLabel(selectedRun.triggerSource)}
+								</span>
 								<span class="text-sm text-base-content/70">
 									Début : {formatDate(selectedRun.startedAt)} · Fin :
 									{formatDate(selectedRun.finishedAt)}

@@ -25,10 +25,9 @@
 		<p class="mb-4 text-base-content/70">
 			Testez la connexion à votre Google Spreadsheet en utilisant son ID. L'ID se trouve dans l'URL
 			du spreadsheet :
-			<code class="rounded bg-base-200 px-2 py-1"
-				>https://docs.google.com/spreadsheets/d/<span class="text-primary">SPREADSHEET_ID</span
-				>/edit</code
-			>
+			<code class="rounded bg-base-200 px-2 py-1">
+				https://docs.google.com/spreadsheets/d/<span class="text-primary">SPREADSHEET_ID</span>/edit
+			</code>
 		</p>
 
 		<form
@@ -76,9 +75,9 @@
 						{#if config?.googleSpreadsheetId}
 							Utilise l'ID configuré dans les paramètres
 						{:else}
-							Ou configurez-le dans <a href="/dashboard/config" class="link link-primary"
-								>les paramètres</a
-							>
+							Ou configurez-le dans <a href="/dashboard/config" class="link link-primary">
+								les paramètres
+							</a>
 						{/if}
 					</span>
 				</div>
@@ -112,9 +111,9 @@
 									{#if details.spreadsheetId}
 										<p>
 											<strong>ID :</strong>
-											<code class="rounded bg-base-200 px-2 py-1 text-sm"
-												>{details.spreadsheetId}</code
-											>
+											<code class="rounded bg-base-200 px-2 py-1 text-sm">
+												{details.spreadsheetId}
+											</code>
 										</p>
 									{/if}
 									{#if details.sheets && details.sheets.length > 0}
@@ -183,9 +182,9 @@
 				</li>
 				<li>Activez l'API Google Sheets dans votre projet Google Cloud.</li>
 				<li>
-					Configurez les credentials dans <a href="/dashboard/config" class="link link-primary"
-						>les paramètres</a
-					>.
+					Configurez les credentials dans <a href="/dashboard/config" class="link link-primary">
+						les paramètres
+					</a>.
 				</li>
 			</ul>
 		</div>

@@ -196,8 +196,9 @@ export const game = mysqlTable('game', {
 	link: varchar('link', { length: 500 }).notNull().default(''),
 	gameAutoCheck: boolean('game_auto_check').notNull().default(true),
 	gameVersion: varchar('game_version', { length: 100 }),
-	// Timestamp unix du dernier changement côté API F95Checker (via le scraper). NULL = jamais vérifié.
-	f95LastChange: int('f95_last_change', { unsigned: true })
+	// Timestamp unix du dernier changement du thread, renvoyé par le scraper (F95Checker pour F95Zone,
+	// API LewdCorner pour LC). NULL = jamais vérifié.
+	lastChange: int('last_change', { unsigned: true })
 });
 
 export const gameTranslation = mysqlTable('game_translation', {

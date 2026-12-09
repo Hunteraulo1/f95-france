@@ -57,7 +57,7 @@
 		</figure>
 
 		<div
-			class="card-body relative z-10 flex flex-col justify-center gap-5 p-6 sm:p-8 lg:max-w-[58%] lg:flex-1"
+			class="relative z-10 card-body flex flex-col justify-center gap-5 p-6 sm:p-8 lg:max-w-[58%] lg:flex-1"
 		>
 			<div class="badge w-fit gap-1.5 badge-outline badge-secondary">
 				<Puzzle class="size-3.5" aria-hidden="true" />
@@ -113,8 +113,10 @@
 						<ol class="list-decimal space-y-1.5 ps-4 text-xs leading-relaxed">
 							<li>
 								Ouvrez la page des extensions : <code
-									class="rounded bg-base-300 px-1 py-0.5 text-[0.7rem]">chrome://extensions/</code
+									class="rounded bg-base-300 px-1 py-0.5 text-[0.7rem]"
 								>
+									chrome://extensions/
+								</code>
 							</li>
 							<li>Activez le <span class="font-medium">Mode développeur</span> en haut à droite</li>
 							<li>

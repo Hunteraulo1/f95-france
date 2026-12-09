@@ -1,0 +1,1 @@
+ALTER TABLE `game` RENAME COLUMN `f95_last_change` TO `last_change`;

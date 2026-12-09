@@ -170,9 +170,9 @@
 					{/if}
 					<td>
 						{#each translator.pages as { name, link } (name + link)}
-							<a href={link} target="_blank" class="mr-2 badge badge-outline hover:text-primary"
-								>{name}</a
-							>
+							<a href={link} target="_blank" class="mr-2 badge badge-outline hover:text-primary">
+								{name}
+							</a>
 						{:else}
 							<p class="text-gray-500">N/A</p>
 						{/each}
@@ -265,9 +265,9 @@
 				<select id="add-user-link" name="userId" class="select-bordered select w-full">
 					<option value="">Aucun</option>
 					{#each data.users as u (u.id)}
-						<option value={u.id}
-							>{formatUserAccountOptionLabel(u.username, u.email, data.canViewUserEmails)}</option
-						>
+						<option value={u.id}>
+							{formatUserAccountOptionLabel(u.username, u.email, data.canViewUserEmails)}
+						</option>
 					{/each}
 				</select>
 			</div>

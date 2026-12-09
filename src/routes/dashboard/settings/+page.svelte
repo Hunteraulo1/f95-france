@@ -299,9 +299,9 @@
 									<option value={theme}>{themes[theme as keyof typeof themes]}</option>
 								{/each}
 							</select>
-							<button type="submit" class="hidden" tabindex="-1" aria-hidden="true"
-								>Enregistrer le thème</button
-							>
+							<button type="submit" class="hidden" tabindex="-1" aria-hidden="true">
+								Enregistrer le thème
+							</button>
 						</label>
 					</div>
 				</form>
@@ -588,11 +588,9 @@
 								{#each data.passkeys ?? [] as pk (pk.id)}
 									<tr>
 										<td>{new Date(pk.createdAt).toLocaleString('fr-FR')}</td>
-										<td
-											>{pk.lastUsedAt
-												? new Date(pk.lastUsedAt).toLocaleString('fr-FR')
-												: 'Jamais'}</td
-										>
+										<td>
+											{pk.lastUsedAt ? new Date(pk.lastUsedAt).toLocaleString('fr-FR') : 'Jamais'}
+										</td>
 										<td class="text-right">
 											<form
 												method="POST"
@@ -699,11 +697,11 @@
 						</div>
 					{/if}
 					<div class="flex w-full items-center justify-between gap-4">
-						<span class="opacity-70"
-							>Basculer vers un autre compte. Seuls les utilisateurs avec au plus autant de droits
+						<span class="opacity-70">
+							Basculer vers un autre compte. Seuls les utilisateurs avec au plus autant de droits
 							effectifs que votre session actuelle sont listés — les super administrateurs sont
-							exclus. Utilisez « Retour à mon compte » pour revenir au compte d’origine.</span
-						>
+							exclus. Utilisez « Retour à mon compte » pour revenir au compte d’origine.
+						</span>
 					</div>
 					<form
 						method="POST"

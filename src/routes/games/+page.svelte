@@ -257,7 +257,7 @@
 			</span>
 		</div>
 
-		<div class="min-w-0 gap-2 list-col-grow">
+		<div class="list-col-grow min-w-0 gap-2">
 			<div class="flex flex-wrap items-start gap-2">
 				{#each game.engineTypes as engine (engine)}
 					<span
@@ -410,9 +410,9 @@
 				<p class="text-xs text-base-content/50">{game.translationCount} traductions au total</p>
 			{/if}
 			<div class="mt-1 card-actions justify-end">
-				<a href={resolve('/games/[id]', { id: game.id })} class="btn btn-ghost btn-sm"
-					>Fiche du jeu</a
-				>
+				<a href={resolve('/games/[id]', { id: game.id })} class="btn btn-ghost btn-sm">
+					Fiche du jeu
+				</a>
 				{#if game.link?.trim()}
 					<a
 						href={game.link}
@@ -482,9 +482,9 @@
 							{/if}
 						</p>
 						{#if hasFilters}
-							<a href={resolve('/games')} class="btn btn-primary btn-sm"
-								>Réinitialiser les filtres</a
-							>
+							<a href={resolve('/games')} class="btn btn-primary btn-sm">
+								Réinitialiser les filtres
+							</a>
 						{/if}
 					</div>
 				</div>

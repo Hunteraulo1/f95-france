@@ -53,9 +53,9 @@
 		<h2 class="text-lg font-semibold text-base-content">Configuration de l'application</h2>
 		{#if !canSave}
 			<div role="alert" class="alert alert-info">
-				<span
-					>Accès en lecture seule — les modifications nécessitent les droits d’écriture appropriés.</span
-				>
+				<span>
+					Accès en lecture seule — les modifications nécessitent les droits d’écriture appropriés.
+				</span>
 			</div>
 		{/if}
 

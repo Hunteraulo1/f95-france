@@ -176,9 +176,9 @@
 			<section class="flex flex-col gap-4">
 				<h2 class="text-xl font-bold">
 					Traductions
-					<span class="text-base font-normal text-base-content/60"
-						>({game.translations.length})</span
-					>
+					<span class="text-base font-normal text-base-content/60">
+						({game.translations.length})
+					</span>
 				</h2>
 
 				{#if !game.translations.length}

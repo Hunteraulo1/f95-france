@@ -49,9 +49,9 @@
 		<div role="alert" class="alert alert-warning">
 			<div class="flex flex-col gap-2">
 				<span class="font-medium">Nouvelle clé — à copier tout de suite.</span>
-				<code class="rounded bg-base-100 p-2 text-sm break-all text-base-content select-all"
-					>{newKey}</code
-				>
+				<code class="rounded bg-base-100 p-2 text-sm break-all text-base-content select-all">
+					{newKey}
+				</code>
 				<button
 					type="button"
 					class="btn btn-ghost btn-sm"
@@ -211,9 +211,9 @@
 														value={toLocalInput(row.expiresAt)}
 													/>
 												{/if}
-												<button type="submit" class="btn w-fit btn-primary btn-xs"
-													>Enregistrer</button
-												>
+												<button type="submit" class="btn w-fit btn-primary btn-xs">
+													Enregistrer
+												</button>
 											</form>
 										</div>
 									</details>
@@ -224,9 +224,9 @@
 											use:enhance={createFormEnhance({ invalidateAll: true })}
 										>
 											<input type="hidden" name="id" value={row.id} />
-											<button type="submit" class="btn w-fit btn-ghost text-error btn-xs"
-												>Révoquer</button
-											>
+											<button type="submit" class="btn w-fit btn-ghost text-error btn-xs">
+												Révoquer
+											</button>
 										</form>
 									{/if}
 								{:else if row.kind !== 'session'}

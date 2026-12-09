@@ -409,9 +409,9 @@
 					</div>
 				{:else}
 					<div class="alert alert-info">
-						<span
-							>Aucun changement détecté entre la traduction actuelle et les modifications proposées.</span
-						>
+						<span>
+							Aucun changement détecté entre la traduction actuelle et les modifications proposées.
+						</span>
 					</div>
 				{/if}
 			{:else}
