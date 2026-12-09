@@ -2,6 +2,7 @@
 	import TranslatorContributorInput from '#lib/components/dashboard/TranslatorContributorInput.svelte';
 	import type { AddTranslatorMode } from '#lib/components/dashboard/add-translator-mode';
 	import { newToast } from '#lib/stores';
+	import { gameAutoCheckEnabledForWebsite } from '#lib/utils/game-auto-check';
 	import { getGameEngineLabel } from '#lib/utils/game-engine-colors';
 	import { GAME_ENGINE_SELECT_VALUES } from '#lib/utils/game-translation-labels';
 
@@ -322,10 +323,10 @@
 						<div
 							class="rounded-box border border-base-300 bg-base-100/70 p-4 text-sm text-base-content/80"
 						>
-							{#if game.website !== 'f95z'}
+							{#if !gameAutoCheckEnabledForWebsite(game.website)}
 								<p>
-									L’auto-check traduction n’est prévu que pour les jeux <strong>F95Zone</strong>.
-									Sur ce site, il reste désactivé.
+									L’auto-check traduction n’est prévu que pour les jeux <strong>F95Zone</strong> et
+									<strong>LewdCorner</strong>. Sur ce site, il reste désactivé.
 								</p>
 							{:else if game.gameAutoCheck === false}
 								<p>
@@ -377,7 +378,7 @@
 							<p class="mt-1 text-xs text-base-content/60">
 								Activez cette option si cette ligne doit suivre automatiquement la version du jeu.
 							</p>
-							{#if !canManuallyEditTranslationAc && game.website === 'f95z' && game.gameAutoCheck === false}
+							{#if !canManuallyEditTranslationAc && gameAutoCheckEnabledForWebsite(game.website) && game.gameAutoCheck === false}
 								<p class="mt-1 text-xs text-base-content/60">
 									Réactivez d’abord l’auto-check du jeu pour cocher cette case.
 								</p>

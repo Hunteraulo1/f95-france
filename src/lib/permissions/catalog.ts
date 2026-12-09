@@ -118,7 +118,7 @@ export const PERMISSION_CATALOG: PermissionDefinition[] = [
 		key: 'games.auto_check',
 		label: 'Auto-check (jeu et traductions)',
 		description:
-			'Activer ou désactiver l’auto-check sur les fiches F95, modifier l’auto-check des traductions et actualiser la version d’un jeu via le checker',
+			'Activer ou désactiver l’auto-check sur les fiches F95 et LewdCorner, modifier l’auto-check des traductions et actualiser la version d’un jeu via le checker',
 		group: 'Contenu'
 	},
 	{

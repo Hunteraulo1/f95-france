@@ -119,6 +119,19 @@ export const scrapedFromLcThread = (
 	};
 };
 
+/**
+ * Thread LewdCorner lu par le scraper (API LewdCorner), la même source que l’auto-check : la
+ * version obtenue est donc comparable à la sienne. Sans tags (voir {@link scrapedFromLcThread}).
+ */
+export const scrapeLcThreadViaScraper = async (threadId: number): Promise<ScrapedThreadGame> => {
+	if (!threadId || Number.isNaN(threadId)) {
+		throw new Error('threadId invalide');
+	}
+
+	const { thread, status } = await fetchF95ScraperThread(threadId, 'LewdCorner');
+	return scrapedFromLcThread(thread, status);
+};
+
 export const scrapeF95Thread = async (threadId: number): Promise<ScrapedThreadGame> => {
 	if (!threadId || Number.isNaN(threadId)) {
 		throw new Error('threadId invalide');

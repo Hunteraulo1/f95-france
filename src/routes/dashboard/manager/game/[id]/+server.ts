@@ -9,6 +9,7 @@ import {
 import {
 	clearAllTranslationAutoCheckForGame,
 	disableGameAndTranslationAutoCheck,
+	gameAutoCheckEnabledForWebsite,
 	resolveGameAutoCheckForWebsite
 } from '#lib/server/game-auto-check';
 import { resolveGameDescriptionFields } from '#lib/server/game-description-fr';
@@ -259,7 +260,7 @@ export const PUT: RequestHandler = async ({ params, request, locals }) => {
 		let normalizedCheckerVersion: string | null = null;
 		let acTranslationsForRefresh: { ac: boolean; version: string | null }[] | null = null;
 
-		if (isF95VersionRefresh && website === 'f95z') {
+		if (isF95VersionRefresh && gameAutoCheckEnabledForWebsite(website)) {
 			normalizedCheckerVersion = normalizeCheckerVersion(nextGameVersion);
 			acTranslationsForRefresh = await db
 				.select({

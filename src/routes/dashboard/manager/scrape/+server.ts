@@ -20,9 +20,11 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 	try {
 		const body = await request.json();
-		const { website, threadId } = body as {
+		const { website, threadId, source } = body as {
 			website?: ScrapeWebsite | 'other';
 			threadId?: number | string;
+			/** `checker` : même source que l’auto-check (actualisation d’un jeu). */
+			source?: 'checker';
 		};
 
 		if (!website || typeof threadId === 'undefined' || threadId === null) {
@@ -46,19 +48,27 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			return json({ error: 'ID de thread invalide' }, { status: 400 });
 		}
 
-		const scrapedData = await scrapeThread(website, numericThreadId);
+		const scrapedData = await scrapeThread(
+			website,
+			numericThreadId,
+			source === 'checker' ? 'checker' : 'default'
+		);
 
 		return json({ success: true, data: scrapedData });
 	} catch (error) {
 		appLogWarn('scrape', 'Erreur lors du scraping dashboard', error, scrapeContext);
 		const detail = error instanceof Error ? error.message : '';
 		const notFound = /\b404\b/.test(detail) || /introuvable/i.test(detail);
+		// 422 : le scraper n’a pas de clé LewdCorner (`LC_API_KEY`, à configurer côté scraper).
+		const lcUnsupported = /HTTP 422\b/.test(detail);
 		return json(
 			{
 				success: false,
 				error: notFound
 					? 'Thread introuvable sur le forum'
-					: 'Forum temporairement inaccessible ou réponse invalide'
+					: lcUnsupported
+						? 'Le scraper n’a pas de clé LewdCorner (LC_API_KEY, à configurer côté scraper)'
+						: 'Forum temporairement inaccessible ou réponse invalide'
 			},
 			{ status: notFound ? 404 : 502 }
 		);
