@@ -279,7 +279,7 @@ export async function searchApiLogs(
 			{
 				bool: {
 					must: [
-						{ term: { 'meta.status': 502 } },
+						{ terms: { 'meta.status': [502, 503] } },
 						termField('meta.route', '/dashboard/manager/scrape')
 					]
 				}

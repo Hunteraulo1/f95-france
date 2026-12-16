@@ -419,7 +419,8 @@
 				body: JSON.stringify({ threadId, website })
 			});
 
-			const payload = await response.json();
+			// Une page d’erreur du proxy (HTML) ne doit pas masquer le statut HTTP.
+			const payload = await response.json().catch(() => ({}));
 
 			if (!response.ok || !payload.success) {
 				throw new Error(payload.error ?? 'Erreur lors de la récupération des données du thread');
