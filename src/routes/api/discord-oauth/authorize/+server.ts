@@ -36,5 +36,6 @@ export const GET: RequestHandler = async ({ locals, url, cookies, request }) => 
 		state,
 		intent: context.intent
 	});
-	throw redirect(302, authorizeUrl);
+	// SvelteKit 3 refuse les redirections externes sans `external` (sinon erreur 500).
+	throw redirect(302, authorizeUrl, { external: ['https://discord.com'] });
 };

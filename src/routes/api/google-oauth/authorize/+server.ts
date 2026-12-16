@@ -28,5 +28,6 @@ export const GET: RequestHandler = async ({ url, locals, cookies, request }) => 
 
 	const authUrl = getGoogleAuthUrl(config.googleOAuthClientId, redirectUri, state);
 
-	throw redirect(302, authUrl);
+	// SvelteKit 3 refuse les redirections externes sans `external` (sinon erreur 500).
+	throw redirect(302, authUrl, { external: ['https://accounts.google.com'] });
 };
