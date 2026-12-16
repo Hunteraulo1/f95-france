@@ -64,7 +64,8 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 						? 'Le scraper n’a pas de clé LewdCorner (LC_API_KEY, à configurer côté scraper)'
 						: 'Forum temporairement inaccessible ou réponse invalide'
 			},
-			{ status: notFound ? 404 : 502 }
+			// 503 et non 502 : Cloudflare remplace les 502/504 de l’origine par sa page HTML.
+			{ status: notFound ? 404 : 503 }
 		);
 	}
 };

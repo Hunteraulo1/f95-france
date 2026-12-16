@@ -5,7 +5,7 @@
 export function isRoutineApiError(method: string, route: string, status: number): boolean {
 	const m = method.toUpperCase();
 
-	if (m === 'POST' && route === '/dashboard/manager/scrape' && status === 502) {
+	if (m === 'POST' && route === '/dashboard/manager/scrape' && (status === 502 || status === 503)) {
 		return true;
 	}
 

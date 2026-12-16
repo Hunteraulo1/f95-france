@@ -1,7 +1,7 @@
 import { db } from '#lib/server/db';
 import { apiLog, user } from '#lib/server/db/schema';
 import { isElkReadEnabled, searchApiLogs } from '#lib/server/elk-client';
-import { and, count, desc, eq, gte, like, lt, not, notLike, or, sql } from 'drizzle-orm';
+import { and, count, desc, eq, gte, inArray, like, lt, not, notLike, or, sql } from 'drizzle-orm';
 
 export type DashboardApiLogsPageResult = {
 	logs: Array<{
@@ -66,7 +66,7 @@ async function loadApiLogsFromMariaDb(
 	if (errorsOnly) {
 		conditions.push(gte(apiLog.status, 500));
 		const operationalNoise = or(
-			and(eq(apiLog.status, 502), eq(apiLog.route, '/dashboard/manager/scrape')),
+			and(inArray(apiLog.status, [502, 503]), eq(apiLog.route, '/dashboard/manager/scrape')),
 			and(
 				eq(apiLog.status, 500),
 				eq(apiLog.method, 'DELETE'),
